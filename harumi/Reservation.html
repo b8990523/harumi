@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>預約表單</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <style>
+        /* ==== form container ==== */
+        .reservation-wrapper {
+            max-width: 600px;
+            padding: 20px 40px;
+            font-family: "Noto Sans TC", sans-serif;
+            margin-top: 100px;
+        }
+        /* ==== background ==== */
+        .reservation-bg {
+            background-image: url("pic.index/repeat-bg.png");
+            background-repeat: repeat;
+            background-size: auto;   /* 或是 150px 看你圖的大小 */
+            padding: 40px 0;
+        }
+        .body-container{
+            margin: 40px auto;
+            padding: 0 300px 0 300px;
+            display: flex;
+        }
+        /* ==== bookNow 左側欄 ==== */
+        .bookNow {
+            width: 260px;
+            padding-top: 10px;
+            flex-shrink: 0;
+            text-align: left;
+        }
+
+        /* 選單列表 */
+        .bookNow ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .bookNow li {
+            margin-bottom: 12px;
+        }
+
+        .bookNow a {
+            color: #000000;
+            font-size: 20px;
+            display: block;
+            padding: 6px 0 6px 18px;
+            border-left: 11px solid transparent;
+            transition: all 0.25s ease;
+        }
+
+        .bookNow a:hover {
+            border-left-color: #96A1B6;   /* 跟圖片類似的灰色 */
+        }
+
+        /* 若要讓圖片與文字間距更接近 */
+        .bookNow img {
+            width: 240px;
+            height: auto;
+            margin-bottom: 25px;
+        }
+
+        /* ==== 頁面標題 ==== */
+        .page-title {
+            text-align: center;
+            font-size: 18px;
+            color: #060007;
+            margin-bottom: 40px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        /* ==== 區塊標題 ==== */
+        .section-title {
+            display: inline-block;
+            background-color: #575252;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-family: "Noto Serif TC", serif;
+            color: white;
+        }
+
+        .section-line {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start; 
+            width: 600px;
+            margin: 40px 0; 
+            position: relative;
+        }
+
+        .section-line::before {
+            content: "";
+            width: 80px; 
+            flex: 0 0 auto; 
+            height: 1px;
+            background-color: #575252; 
+        }
+
+        .section-line::after {
+            content: "";
+            flex: 1; 
+            height: 1px;
+            background-color: #575252; 
+        }
+        /* ==== 表單結構 ==== */
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .form-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #4e4a4c;
+        }
+        /* ==== 表單欄位 ==== */
+        input, select, textarea {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #c8c8c8;
+            font-size: 15px;
+            background: #f8f8f8;
+            box-sizing: border-box;
+            color: #4c4c4c;
+        }
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #bfa3b4;
+            background: #fff;
+        }
+        /* ==== 注意事項 ==== */
+        .notice-box {
+            margin-top: 30px;
+            background: #fff5f6;
+            padding: 18px 22px;
+            border-left: 5px solid #e1b7bf;
+            border-radius: 10px;
+            line-height: 1.8;
+            font-size: 14px;
+            color: #6b6366;
+        }
+        .notice-box ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+        /* ==== 送出按鈕 ==== */
+        .submit-btn {
+            background: #d7b8c3;
+            border: none;
+            padding: 12px 30px;
+            color: white;
+            font-size: 16px;
+            border-radius: 30px;
+            margin: 30px auto 0;
+            display: block;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+        .submit-btn:hover {
+            background: #c19aa9;
+        }
+    </style>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="pic.index/logo.png" alt="">
+            </div>
+
+            <nav class="header-nav">
+                <ul class="header-list">
+                    <li class="header-item"><a href="about.html">關於我們</a></li>
+                    <li class="header-item"><a href="Reservation.html">預約表單</a></li>
+                    <li class="header-item"><a href="basic_plan.html">方案介紹</a></li>
+                    <li class="header-item"><a href="news.html">最新消息</a></li>
+                    <li class="header-item"><a href="faq.html">常見問題</a></li>
+                    <li class="header-item"><a href="location.html">門市資訊</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <!-- Banner -->
+    <div class="banner">
+        <img src="pic.index/banner-img3.png" alt="">
+    </div>
+    <!-- Reservation -->
+    <main class="reservation-bg">
+        <div class="body-container">
+        <nav class="bookNow">
+            <img src="pic.index/bookNow_icon.png">
+            <ul>
+                <li><a>常見問題</a></li>
+                <li><a>立即預約</a></li>
+            </ul>
+        </nav>
+        <div class="reservation-wrapper">
+            <h2 class="page-title">預約表單</h2>
+            <div class="booking-steps">
+                <div class="step">
+                    <img src="svg/step1.svg" alt="">
+                    <p>時間選擇</p>
+                </div>
+                <div class="step">
+                    <img src="svg/step2.svg" alt="">
+                    <p>訊息輸入</p>
+                </div>
+                <div class="step">
+                    <img src="svg/step3.svg" alt="">
+                    <p>內容確認</p>
+                </div>
+            </div>
+
+            <!-- ====== 預約資訊 ====== -->
+            <div class="section-line">
+                <div class="section-title">預約資訊</div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>預定日期*</label>
+                    <input type="date">
+                </div>
+                <div class="form-group">
+                    <label>人數*</label>
+                    <select>
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                    </select>
+                </div>
+            </div>
+            <!-- ====== 聯絡資訊 ====== -->
+            <div class="section-line">
+                <div class="section-title">聯絡資訊</div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>姓</label>
+                    <input type="text">
+                </div>
+
+                <div class="form-group">
+                    <label>名</label>
+                    <input type="text">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>E-mail*</label>
+                    <input type="email">
+                </div>
+
+                <div class="form-group">
+                    <label>電話號碼*</label>
+                    <input type="text">
+                </div>
+            </div>
+            <!-- ====== 方案選擇 ====== -->
+            <div class="section-line">
+                <div class="section-title">方案選擇</div>
+            </div>
+            <div class="form-group">
+                <label>基本方案選項*</label>
+                <select>
+                    <option>請選擇方案</option>
+                    <option>A. 基本課程</option>
+                    <option>B. 進階課程</option>
+                    <option>C. 全護舒壓課程</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>加購需求</label>
+                <select>
+                    <option>無</option>
+                    <option>加購精油</option>
+                    <option>加購按摩時間</option>
+                </select>
+            </div>
+            <!-- ====== 注意事項 ====== -->
+            <div class="notice-box">
+                <p><strong>⚠︎ 報名前請留意以下事項：</strong></p>
+                <ul>
+                    <li>請提前 10 分鐘到場。</li>
+                    <li>本店採預約制，若需取消請於 24 小時前通知。</li>
+                    <li>若遲到超過 15 分鐘，可能影響課程時間。</li>
+                    <li>孕婦、特殊疾病者請主動告知。</li>
+                </ul>
+            </div>
+            <button class="submit-btn">提 交</button>
+        </div>
+    </main>
+    </div>
+    <!-- Footer -->
+    <footer>
+        <div class="footer-wrapper">
+            <img src="pic.index/harumi.png" alt="Harumi Logo" class="footer-logo">
+
+            <div class="footer-container">
+            <div class="footer-info">
+                <h4>聯絡資訊</h4>
+                <address>
+                地址：日本京都市東山區祇園町南側 570-8<br>
+                電話（台灣）：0912-345-678<br>
+                預約信箱：blooming.florist@gmail.com
+                </address>
+                <div>服務時間：週一至週六 10:00–18:00（京都當地）</div>
+            </div>
+            </div>
+
+            <div class="icon">
+                <div class = "social-item">
+                    <i class="fa-brands fa-line fa-xl"></i>
+                </div>
+                <div class = "social-item">
+                    <i class="fa-brands fa-facebook fa-xl"></i>
+                </div>
+                <div class = "social-item">
+                    <i class="fa-brands fa-instagram fa-xl"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

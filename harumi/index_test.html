@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harumi 和服租賃</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ---------------- Intro ---------------- */
+        .intro {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .intro p {
+            max-width: 800px;
+            margin: auto;
+            font-size: 20px;
+            line-height: 2;
+            font-family: "Noto Serif TC", serif;
+        }
+
+
+        /* ---------------- Reviews ---------------- */
+        .reviews {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .reviews-info-list {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            width: 320px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .info-img img {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+
+        .review-img-list {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .review-img img {
+            width: 220px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+
+        /* ---------------- Products ---------------- */
+        .featured-product {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .product-list {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .product-item {
+            width: 300px;
+        }
+
+        .product-img img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .product-label {
+            font-family: "Noto Serif TC", serif;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .product-txt {
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .view-all-btn {
+            margin-top: 20px;
+            padding: 10px 25px;
+            background: #545052;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+
+
+        /* ---------------- Services ---------------- */
+        .service {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .service-img img {
+            width: 430px;
+            border-radius: 10px;
+        }
+
+        .text-content {
+            max-width: 500px;
+        }
+
+        .item-title {
+            font-size: 24px;
+            font-family: "Noto Serif TC", serif;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="pic.index/logo.png" alt="">
+            </div>
+
+            <nav class="header-nav">
+                <ul class="header-list">
+                    <li class="header-item"><a href="about.html">關於我們</a></li>
+                    <li class="header-item"><a href="basic_plan.html">方案介紹</a></li>
+                    <li class="header-item"><a href="news.html">最新消息</a></li>
+                    <li class="header-item"><a href="faq.html">常見問題</a></li>
+                    <li class="header-item"><a href="location.html">門市資訊</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+
+    <!-- Banner -->
+    <div class="banner">
+        <div class="slogan">
+            <span>細品歲月溫柔，感受傳統餘韻</span>
+            <span>讓每一次的轉身都成為風景</span>
+        </div>
+        <img src="pic.index/banner.png" alt="">
+    </div>
+
+
+    <!-- Intro -->
+    <div class="intro">
+        <p>
+            每一次邂逅都是獨一無二的浪漫
+            從古典優雅的振袖到輕盈日常的浴衣
+            每一件都訴說著不同的京都故事
+            讓這份精選的雅緻，成為古都裡最動人的註腳
+        </p>
+    </div>
+
+
+    <!-- Reviews -->
+    <section class="reviews">
+        <h2>顧客體驗回饋一覽</h2>
+
+        <div class="reviews-info-list">
+
+            <div class="info-item">
+                <p>以前總覺得穿和服會緊繃不舒服，但 Harumi 完全顛覆了我的想像！…</p>
+                <div class="info-img"><img src="pic.index/info-img1.png"></div>
+            </div>
+
+            <div class="info-item">
+                <p>Harumi 的和服款式有品味，選擇豐富…</p>
+                <div class="info-img"><img src="pic.index/info-img2.png"></div>
+            </div>
+
+            <div class="info-item">
+                <p>帶著長輩出來玩最怕瑣碎細節…</p>
+                <div class="info-img"><img src="pic.index/info-img3.png"></div>
+            </div>
+
+        </div>
+
+        <div class="review-img-list">
+            <div class="review-img"><img src="pic.index/review-img1.jpg"></div>
+            <div class="review-img"><img src="pic.index/review-img2.jpg"></div>
+            <div class="review-img"><img src="pic.index/review-img3.png"></div>
+            <div class="review-img"><img src="pic.index/review-img4.png"></div>
+            <div class="review-img"><img src="pic.index/review-img5.png"></div>
+        </div>
+    </section>
+
+
+    <!-- Products -->
+    <section class="featured-product">
+        <h2>尋覓您的「著物」</h2>
+
+        <div class="product-list">
+
+            <div class="product-item">
+                <div class="product-label">夏日浴衣</div>
+                <div class="product-img"><img src="pic.index/product-img1.png"></div>
+                <div class="product-txt">鮮豔圖騰與簡約色彩交織…</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-label">經典和服</div>
+                <div class="product-img"><img src="pic.index/product-img2.png"></div>
+                <div class="product-txt">適合全年穿著的基礎款式…</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-label">華麗振袖</div>
+                <div class="product-img"><img src="pic.index/product-img3.png"></div>
+                <div class="product-txt">繁複圖案從肩部延伸至裙襬…</div>
+            </div>
+
+        </div>
+
+        <button class="view-all-btn">view</button>
+    </section>
+
+
+    <!-- Services -->
+    <section class="service">
+
+        <div class="service-item">
+            <div class="text-content">
+                <h3 class="item-title">細節升級 - 精緻配飾租賃</h3>
+                <p class="description">
+                    完美藏在每一個不妥協的細節裡…
+                    升級您的配飾，讓您的日式浪漫從頭到腳都無可挑！
+                </p>
+            </div>
+
+            <div class="service-img">
+                <img src="pic.index/service-img1.jpg">
+            </div>
+        </div>
+
+
+        <div class="service-item">
+            <div class="text-content">
+                <h3 class="item-title">定格永恆 - 專業攝影方案加購</h3>
+                <p class="description">
+                    從典雅街景到隱密庭院，精準捕捉最動人的時刻…
+                </p>
+            </div>
+
+            <div class="service-img">
+                <img src="pic.index/service-img2.jpg">
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-wrapper">
+            <img src="pic.index/harumi.png" alt="Harumi Logo" class="footer-logo">
+
+            <div class="footer-container">
+            <div class="footer-info">
+                <h4>聯絡資訊</h4>
+                <address>
+                地址：日本京都市東山區祇園町南側 570-8<br>
+                電話（台灣）：0912-345-678<br>
+                預約信箱：blooming.florist@gmail.com
+                </address>
+                <div>服務時間：週一至週六 10:00–18:00（京都當地）</div>
+            </div>
+            </div>
+
+            <div class="icon">
+                <img src="pic.index/line.png" alt="Line">
+                <img src="pic.index/facebook.png" alt="Facebook">
+                <img src="pic.index/ig.png" alt="Instagram">
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

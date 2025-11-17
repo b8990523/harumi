@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>booking</title>
+</head>
+<body>
+    <!-- header -->
+    <header>
+        <div class="header-container">
+            <nav class="header-nav">
+                <div class="logo"></div>
+                <ul class="header-list">
+                    <li class="header-item"><a href="about.html">關於我們</a></li>
+                    <li class="header-item"><a href="basic_plan.html">方案介紹</a></li>
+                    <li class="header-item"><a href="news.html">最新消息</a></li>
+                    <li class="header-item"><a href="faq.html">常見問題</a></li>
+                    <li class="header-item"><a href="location.html">門市資訊</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- banner -->
+    <div class="banner">
+        <div class="banner-img">
+        </div>
+    </div>
+    
+    <!-- 標籤列 -->
+    <aside class="sidebar-nav">
+        <div class="faq-img"></div>
+        <ul class="sub-nav">
+            <li class="active"><a href="faq.html">
+                    常見問題</a></li>
+            <li class="active"><a href="#">
+                立即預約</a></li>
+        </ul>
+    </aside>
+
+
+    <!-- form -->
+    <div class="booking-container">
+        <h2>預約表單</h2>
+    
+        <div class="steps-indicator">
+            <div class="step">
+                <span class="icon"></span>
+                <span>時間選擇</span>
+            </div>
+            <div class="step">
+                <span class="icon"></span>
+                <span>訊息輸入</span>
+            </div>
+            <div class="step">
+                <span class="icon"></span>
+                <span>內容確認</span>
+            </div>
+        </div>
+    
+        <form action="/submit-booking" method="POST">
+    
+            <div class="form-section">
+                <h3>預約資訊</h3>
+                <div class="form-group">
+                    <label for="date">預定日期*</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <!-- <div class="form-group">
+                    <label for="time">時段*</label>
+                    <select id="time" name="time" required>
+                        <option value="" disabled selected>請選擇</option>
+                        <option value="10:00">10:00</option>
+                        <option value="11:00">11:00</option>
+                        <option value="12:00">12:00</option>
+                    </select>
+                </div> -->
+                <div class="form-group">
+                    <label for="number">人數*</label>
+                    <input type="number" id="number" name="number" min="1" required>
+                </div>
+            </div>
+    
+            <div class="form-section">
+                <h3>聯絡資訊</h3>
+                <div class="form-group">
+                    <label for="">姓名</label>
+                    <label for="lastname">姓</label>
+                    <input type="text" id="name" name="name" required placeholder="請輸入姓名">
+                </div>
+                <div class="form-group">
+                    <label for="firstname">名</label>
+                    <input type="text" id="name" name="name" required placeholder="請輸入姓名">
+                </div>
+                <div class="form-group">
+                    <label for="email">E-Mail*</label>
+                    <input type="email" id="email" name="email" required placeholder="請輸入 Email">
+                </div>
+                <div class="form-group">
+                    <label for="phone">電話號碼</label>
+                    <input type="tel" id="phone" name="phone" placeholder="選填 (如：+886-9xx-xxx-xxx)">
+                </div>
+            </div>
+    
+            <div class="form-section">
+                <h3>方案選擇</h3>
+                <div class="form-group">
+                    <label for="plan">基本方案選擇*</label>
+                    <select id="plan" name="plan" required>
+                        <option value="" disabled selected>請選擇</option>
+                        <option value="standard">標準和服方案</option>
+                        <option value="premium">華麗和服方案</option>
+                        <option value="furisode">振袖方案 (成人式/畢業典禮)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="request">加購需求</label>
+                    <select id="request" name="request">
+                        <option value="">無</option>
+                        <option value="hair_set">髮型設計</option>
+                        <option value="photo">外拍攝影</option>
+                    </select>
+                </div>
+            </div>
+    
+            <div class="notes-box">
+                <h4>* 預約的重要事項：租借須知與注意事項</h4>
+                <ul>
+                    <li>預約採預約制，請務必於門市開放時間內完成預約。</li>
+                    <li>為確保後續行程，請您務必準時抵達，逾時 15 分鐘可能影響租借權益。</li>
+                    <li>請確認和服歸還日期，並在指定時間內歸還。</li>
+                    <li>請提供有效身份證明文件（護照或居留證）。</li>
+                    <li>如需加價服務，請於現場決定並支付。</li>
+                </ul>
+            </div>
+    
+            <button type="submit" class="submit-button">提交</button>
+        </form>
+    </div>
+
+    
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>預約表單</title>
+
+  <style>
+    /* ==== 整體背景 ==== */
+    .reservation-bg {
+        background-image: url("pic.index/repeat-bg.png");
+        background-size: 180px;
+        padding: 60px 0;
+    }
+
+    /* ==== Book Now 區塊 ==== */
+    .bookNow {
+        width: 220px;
+        margin: 0 auto 30px;
+        text-align: center;
+    }
+
+    .bookNow img {
+        width: 170px;
+        margin: 0 auto;
+    }
+
+    .bookNow-title {
+        margin-top: -5px;
+        font-size: 30px;
+        font-weight: bold;
+        color: #545052;
+    }
+
+    /* ==== BookNow 分頁 ==== */
+    .booknow-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-bottom: 25px;
+    }
+
+    .tab-btn {
+        padding: 10px 22px;
+        background: #f6f1f3;
+        border: 1px solid #c9b6bf;
+        border-radius: 30px;
+        cursor: pointer;
+        color: #555;
+        transition: 0.2s;
+    }
+
+    .tab-btn.active {
+        background: #d7b8c3;
+        color: white;
+    }
+
+    .tab-content {
+        display: none;
+    }
+    .tab-content.active {
+        display: block;
+    }
+
+    /* ==== 流程條 ==== */
+    .step-flow {
+        margin: 0 auto 40px;
+        display: flex;
+        justify-content: center;
+        gap: 60px;
+    }
+
+    .step {
+        text-align: center;
+    }
+
+    .step img {
+        width: 50px;
+        opacity: 0.6;
+    }
+
+    .step.active img {
+        opacity: 1;
+    }
+
+    .step p {
+        margin-top: 6px;
+        font-size: 14px;
+        color: #545454;
+    }
+
+    /* ==== 內容包裝 ==== */
+    .reservation-wrapper {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 40px 50px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        font-family: "Noto Sans TC", sans-serif;
+    }
+
+    .page-title {
+        text-align: center;
+        font-size: 32px;
+        color: #060007;
+        margin-bottom: 30px;
+        font-weight: 700;
+    }
+
+    /* ==== 區塊標題 ==== */
+    .section-title {
+        font-size: 20px;
+        font-weight: bold;
+        color: #000000;
+        margin-top: 50px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #cfcfcf;
+    }
+
+    /* ==== 表單 ==== */
+    .form-row {
+        display: flex;
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .form-group {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    label {
+        font-weight: bold;
+        margin-bottom: 6px;
+        color: #4e4a4c;
+    }
+
+    input, select {
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #c8c8c8;
+        font-size: 15px;
+        background: #f8f8f8;
+        color: #4c4c4c;
+    }
+
+    input:focus,
+    select:focus {
+        outline: none;
+        border-color: #bfa3b4;
+        background: #fff;
+    }
+
+    /* ==== 注意事項 ==== */
+    .notice-box {
+        margin-top: 30px;
+        background: #fff5f6;
+        padding: 18px 22px;
+        border-left: 5px solid #e1b7bf;
+        border-radius: 10px;
+        line-height: 1.8;
+        font-size: 14px;
+        color: #6b6366;
+    }
+
+    /* ==== 送出按鈕 ==== */
+    .submit-btn {
+        background: #d7b8c3;
+        border: none;
+        padding: 12px 30px;
+        color: white;
+        font-size: 16px;
+        border-radius: 30px;
+        margin: 30px auto 0;
+        display: block;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .submit-btn:hover {
+        background: #c19aa9;
+    }
+  </style>
+</head>
+
+<body>
+
+    <!-- Banner -->
+    <div class="banner">
+        <img src="pic.index/banner-img3.png" alt="">
+    </div>
+
+    <!-- ↓↓↓ 主內容 ↓↓↓ -->
+    <main class="reservation-bg">
+
+        <!-- BookNow -->
+        <div class="bookNow">
+            <img src="pic.index/bookNow_icon.png">
+            <div class="bookNow-title">Book Now</div>
+        </div>
+
+        <!-- BookNow Tabs -->
+        <div class="booknow-tabs">
+            <button class="tab-btn active" data-target="#faq">常見問題</button>
+            <button class="tab-btn" data-target="#reserve">立即預約</button>
+        </div>
+
+        <!-- FAQ 分頁 -->
+        <div id="faq" class="tab-content active">
+            <div class="reservation-wrapper">
+                <h2 class="page-title">常見問題</h2>
+                <p>（你可以在這裡填 FAQ 內容）</p>
+            </div>
+        </div>
+
+        <!-- 預約表單分頁 -->
+        <div id="reserve" class="tab-content">
+            <div class="reservation-wrapper">
+
+                <h2 class="page-title">預約表單</h2>
+
+                <!-- 流程條 -->
+                <div class="step-flow">
+                    <div class="step active">
+                        <img src="pic.index/step_date.png">
+                        <p>時間選擇</p>
+                    </div>
+                    <div class="step">
+                        <img src="pic.index/step_info.png">
+                        <p>填寫資訊</p>
+                    </div>
+                    <div class="step">
+                        <img src="pic.index/step_check.png">
+                        <p>內容確認</p>
+                    </div>
+                </div>
+
+                <!-- ====== 預約資訊 ====== -->
+                <div class="section-title">預約資訊</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>預定日期*</label>
+                        <input type="date">
+                    </div>
+                    <div class="form-group">
+                        <label>人數*</label>
+                        <select>
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- ====== 聯絡資訊 ====== -->
+                <div class="section-title">聯絡資訊</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>姓</label>
+                        <input type="text">
+                    </div>
+
+                    <div class="form-group">
+                        <label>名</label>
+                        <input type="text">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>E-mail*</label>
+                        <input type="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label>電話號碼*</label>
+                        <input type="text">
+                    </div>
+                </div>
+
+                <!-- ====== 方案選擇 ====== -->
+                <div class="section-title">方案選擇</div>
+                <div class="form-group">
+                    <label>基本方案選項*</label>
+                    <select>
+                        <option>請選擇方案</option>
+                        <option>A. 基本課程</option>
+                        <option>B. 進階課程</option>
+                        <option>C. 全護舒壓課程</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>加購需求</label>
+                    <select>
+                        <option>無</option>
+                        <option>加購精油</option>
+                        <option>加購按摩時間</option>
+                    </select>
+                </div>
+
+                <!-- ====== 注意事項 ====== -->
+                <div class="notice-box">
+                    <p><strong>⚠︎ 報名前請留意以下事項：</strong></p>
+                    <ul>
+                        <li>請提前 10 分鐘到場。</li>
+                        <li>若需取消請於 24 小時前通知。</li>
+                        <li>遲到超過 15 分鐘，可能影響課程時間。</li>
+                        <li>孕婦、特殊疾病者請主動告知。</li>
+                    </ul>
+                </div>
+
+                <button class="submit-btn">提 交</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Tabs 切換 JS -->
+    <script>
+        document.querySelectorAll(".tab-btn").forEach(btn => {
+            btn.onclick = () => {
+                document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+
+                document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+                document.querySelector(btn.dataset.target).classList.add("active");
+            };
+        });
+    </script>
+</body>
+</html>

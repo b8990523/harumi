@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>index</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden; /* 不要捲動，才會像遊戲畫面 */
+        }
+
+        /* 整個網頁原始設計尺寸（你可以改成你的版面大小） */
+        .page-wrapper {
+        width: 1920px;
+        height: 1080px;
+        transform-origin: top left;
+        position: absolute;
+        top: 0;
+        left: 0;
+        }
+
+        
+        :root {
+        --main-font: "Noto Sans TC", "微軟正黑體", Arial, sans-serif;
+        --heading-font: "Noto Serif TC", serif; 
+        }
+
+        body {
+        width: 100%;
+        margin: 0;
+        /* padding: 0; */
+        font-family: var(--main-font); 
+        /* color: var(--primary-color); */
+        line-height: 1.6;
+        margin: 0;
+        background-image: url("image.jpg");
+        background-size: cover;      /* 保持比例 + 滿版 */
+        background-position: center; /* 置中 */
+        background-repeat: no-repeat;
+        }
+
+        .font-serif {
+         font-family: var(--heading-font) !important; /* 使用 !important 確保覆蓋性 */
+        }
+
+        .font-sans {
+        font-family: var(--main-font) !important;
+        }
+
+        
+
+        .header-container{
+            width: 1422px;
+            height: 78px;
+            padding: 10px 40px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: #E9E1E1;
+            box-sizing: border-box;
+            list-style: none;
+        }
+
+        .header-nav {
+        width: 100%;
+        display: flex; 
+        /* justify-content: space-between;  */
+        /* align-items: center;  */
+        }
+
+        .header-list {
+            position: absolute;
+            list-style: none;
+            width: 500px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0;
+            margin: 0;
+            margin-left: 150px;
+            margin-top: 25px;
+            /* text-decoration: none; */
+        }
+        
+        .logo {
+        height: 58px; 
+        }
+
+        .logo img {
+            height: 100%;
+            width: auto;
+            margin-right: 20px;
+        }
+
+        .header-item a {
+        text-decoration: none;
+        font-family: var(--heading-font) ;
+        color: #545052;
+        }
+
+        .banner img {
+            width: 100%;
+        }
+
+
+
+
+
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <nav class="header-nav">
+                <div class="logo">
+                    <img src="pic.index/logo.png" alt=""> 
+                </div>
+                <ul class="header-list">
+                    <li class="header-item"><a href="about.html">關於我們</a></li>
+                    <li class="header-item"><a href="basic_plan.html">方案介紹</a></li>
+                    <li class="header-item"><a href="news.html">最新消息</a></li>
+                    <li class="header-item"><a href="faq.html">常見問題</a></li>
+                    <li class="header-item"><a href="location.html">門市資訊</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- banner -->
+        <div class="banner">
+            <div class="slogan">
+                <p>細品歲月溫柔，感受傳統餘韻
+                    讓每一次的轉身都成為風景</p>
+            </div>
+            <div class="banner-img">
+                <img src="pic.index/banner.png" alt="">
+            </div>
+        </div>
+
+        <!-- intro -->
+        <div class="intro">
+            <div class="intro-txt">
+                <p>每一次邂逅都是獨一無二的浪漫
+                    從古典優雅的振袖到輕盈日常的浴衣
+                    每一件都訴說著不同的京都故事
+                    讓這份精選的雅緻...成為古都裡最動人的註腳</p>
+            </div>
+        </div>
+
+        <!-- customer-feedback -->
+        <section class="reviews">
+            <h2>顧客體驗回饋一覽</h2>
+            <div class="reviews-info-list">
+                <div class="arrow-icon"></div>
+                <div class="info-item">
+                    <p>以前總覺得穿和服會緊繃不舒服，但 Harumi
+                        完全顛覆了我的想像！著裝老師手法專業又快速，非常注重舒適度，我在戶外拍照一整天都沒有覺得悶熱。最棒的是全程中文溝通無障礙，我在台灣也能享受到高水準的日式服務，強力推薦！</p>
+                    <div class="info-img">
+                        <img src="pic.index/info-img1.png" alt="">
+                    </div>
+                    <div class="name"></div>
+                </div>
+                <div class="info-item">
+                    <p>Harumi 的和服款式有品味，選擇豐富，店員還能根據我們的膚色和台南的古都街景給出超專業的搭配建議。！</p>
+                    <div class="info-img">
+                        <img src="pic.index/info-img2.png" alt="">
+                    </div>
+                    <div class="name"></div>
+                </div>
+                <div class="info-item">
+                    <p>帶著長輩出來玩，最怕花時間處理瑣碎細節。Harumi
+                        的一站式服務真的太貼心了！選衣、著裝、到出門，流程順暢又快速。有免費行李寄放，讓我們可以輕鬆出遊。這種省心又高品質的體驗，是下次再訪的唯一理由！</p>
+                    <div class="info-img">
+                        <img src="pic.index/info-img3.png" alt="">
+                    </div>
+                    <div class="name"></div>
+                </div>
+                <div class="arrow-icon"></div>
+
+            </div>
+
+            <div class="review-img-list">
+                <div class="review-img">
+                    <img src="pic.index/review-img1.jpg" alt="">
+                </div>
+                <div class="review-img">
+                    <img src="pic.index/review-img2.jpg" alt="">
+                </div>
+                <div class="review-img">
+                    <img src="pic.index/review-img3.png" alt="">
+                </div>
+                <div class="review-img">
+                    <img src="pic.index/review-img4.png" alt="">
+                </div>
+                <div class="review-img">
+                    <img src="pic.index/review-img5.png" alt="">
+                </div>
+            </div>
+        </section>
+
+
+        
+
+        <!-- featured-product -->
+        <section class="featured-product">
+            <h2>尋覓您的「著物」</h2>
+            <div class="product-list">
+                <div class="product-item">
+                    <div class="product-label">夏日浴衣</div>
+                    <div class="product-img">
+                        <img src="pic.index/product-img1.png" alt="">
+                    </div>
+                    <div class="product-txt">鮮豔圖騰與簡約色彩交織，一穿上，立刻融入日本的熱鬧祭典，成為人群中最耀眼的風景</div>
+                </div>
+                <div class="product-item">
+                    <div class="product-label">經典和服</div>
+                    <div class="product-img">
+                        <img src="pic.index/product-img2.png" alt="">
+                    </div>
+                    <div class="product-txt">適合全年穿著的基礎款式，以優雅姿態穿梭於神社與庭院，讓每一次轉身都留下美麗的足跡</div>
+                </div>
+                <div class="product-item">
+                    <div class="product-label">華麗振袖</div>
+                    <div class="product-img">
+                        <img src="pic.index/product-img3.png" alt="">
+                    </div>
+                    <div class="product-txt">繁複圖案從肩部延伸至裙襬，每一件都是藝術品，穿上它，無需言語，您就是全場的焦點</div>
+                </div>
+            </div>
+            <button class="view-all-btn">view</button>
+        </section>
+
+        <!-- services -->
+        <section class="service">
+            <div class="service-item">
+                <div class="text-content">
+                    <h3 class="item-title">細節升級 - 精緻配飾租賃</h3>
+                    <p class="description">完美，藏在每一個不妥協的細節裡
+                        升級您的配飾
+                        讓您的「日式浪漫」從頭到腳都無可挑
+                </div>
+                <div class="service-img">
+                    <img src="pic.index/service-img1.jpg" alt="">
+                </div>
+            </div>
+            <div class="service-item">
+                <div class="text-content">
+                    <h3 class="item-title">定格永恆 - 專業攝影方案加購</h3>
+                    <p class="description">從典雅的街景到隱密的庭院
+                        精準捕捉您最自然動人的時刻
+                        讓每一幀畫面都成為值得珍藏的底片</p>
+                </div>
+                <div class="service-img">
+                    <img src="pic.index/service-img2.jpg" alt="">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- footer -->
+    <footer>
+        <div class="footer container">
+            <div class="logo"></div>
+            <div class="contact-info">
+                <h4>聯絡資訊</h4>
+                <address>
+                    地址：日本京都市東山區祇園町南側 570-8<br>
+                    電話 (台灣聯絡): 0912-345-678<br>
+                    預約信箱: blooming.florist@gmail.com
+                </address>
+                <div class="opening-hours">
+                    服務時間 (京都當地時間) : 週一至週六 10:00 – 18:00
+                </div>
+            </div>
+        </div>
+        <div class="social-links"></div>
+        <div class="social-item">
+            <div class="line">
+            </div>
+        </div>
+        <div class="social-item">
+            <div class="facebook">
+            </div>
+        </div>
+        <div class="social-item">
+            <div class="instagram">
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

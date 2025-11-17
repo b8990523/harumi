@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>popular_kimono</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+
+    <style>
+        /* ================================================= */
+        /* == 基礎設置和變數 =============================== */
+        /* ================================================= */
+        :root {
+            --primary-color: #a84f7b;
+            /* 主題粉色/紫紅 */
+            --accent-color: #f06292;
+            /* 按鈕粉色 */
+            --bg-light: #ffffff;
+            --font-main: 'Noto Sans TC', sans-serif;
+            --max-width: 1200px;
+        }
+
+        body {
+            font-family: var(--font-main);
+            margin: 0;
+            padding: 0;
+            background-color: #fcfcfc;
+            /* 輕微灰底，增加層次感 */
+            color: #333;
+            line-height: 1.6;
+            
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        p {
+            margin: 0;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 統一內頁內容寬度 */
+        .plans-content-wrapper {
+            max-width: var(--max-width);
+            margin: 40px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 40px;
+        }
+
+        /* ================================================= */
+        /* == HEADER 導航樣式 ============================== */
+        /* ================================================= */
+        header {
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            background-color: var(--bg-light);
+        }
+
+        .header-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 20px;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .header-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: 20px;
+        }
+
+        .header-nav a {
+            color: #555;
+            font-size: 0.95em;
+            transition: color 0.2s;
+        }
+
+        .header-nav a:hover {
+            color: var(--primary-color);
+        }
+
+
+        /* ================================================= */
+        /* == Banner / Hero 區塊樣式 ======================= */
+        /* ================================================= */
+        .banner {
+            height: 300px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: #e6eef5;
+        }
+
+        .banner-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .banner-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slogan {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 20px 40px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .slogan p {
+            white-space: pre-line;
+            font-size: 2em;
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        .slogan p:last-child {
+            font-size: 1.2em;
+            color: var(--primary-color);
+        }
+
+
+        /* ================================================= */
+        /* == 左側邊欄樣式 (Sub-nav) ======================= */
+        /* ================================================= */
+        .plans-sub-nav {
+            width: 250px;
+            flex-shrink: 0;
+            padding-top: 5px;
+        }
+
+        .plans-sub-nav h2 {
+            font-size: 1.3em;
+            font-weight: bold;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .plans-sub-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .plans-sub-nav a {
+            color: #555;
+            font-size: 1.05em;
+            border-left: 3px solid transparent;
+            padding: 5px 0 5px 15px;
+            display: block;
+            transition: all 0.2s;
+        }
+
+        .plans-sub-nav a.active,
+        .plans-sub-nav a:hover {
+            color: var(--primary-color);
+            border-left-color: var(--primary-color);
+            font-weight: 500;
+        }
+
+
+        /* ================================================= */
+        /* == 方案卡片列表樣式 (重點調整區域) =============== */
+        /* ================================================= */
+        .kimono-list {
+            flex-grow: 1;
+        }
+
+        .kimono-card {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* 偶數卡片反轉順序 */
+        .kimono-card:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        /* 圖片區塊容器 - 大圖和小圖的整體佈局 */
+        .kimono-img-group {
+            flex-basis: 45%;
+            max-width: 45%;
+            padding: 0 20px;
+            display: flex;
+            gap: 10px;
+            /* 大圖與小圖容器之間的間距 */
+        }
+
+        /* 第一張圖片 (主圖) */
+        .kimono-img-group .main-kimono-img {
+            flex-basis: 75%;
+            /* 大圖佔 75% 寬度 */
+            height: 380px;
+            /* 固定高度 */
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 小圖的容器，用於垂直堆疊 */
+        .kimono-sub-imgs {
+            flex-basis: 25%;
+            /* 小圖容器佔 25% 寬度 */
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            /* 小圖之間的間距 */
+        }
+
+        /* 單一小圖 */
+        .kimono-sub-imgs .kimono-img {
+            width: 100%;
+            /* 填滿其父容器 */
+            height: 185px;
+            /* (380px - 10px gap) / 2 = 185px */
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            border: 2px solid transparent;
+            /* 預設無邊框 */
+            transition: border-color 0.2s;
+        }
+
+        .kimono-sub-imgs .kimono-img:hover {
+            border-color: var(--primary-color);
+            /* Hover 時的邊框 */
+        }
+
+        /* 確保 img 標籤填滿其父容器 */
+        .kimono-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* 文字內容 Wrapper */
+        .kimono-text-wrapper {
+            flex-basis: 55%;
+            padding: 0 20px;
+        }
+
+        .kimono-title {
+            color: var(--primary-color);
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .kimono-txt {
+            font-size: 0.95em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* 顏色標籤區塊 */
+        .kimono-color-options {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        .color-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .color-dot:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 0 2px var(--primary-color);
+            /* hover 時的環狀陰影 */
+        }
+
+        /* 按鈕容器 */
+        .kimono-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        /* Font Awesome 圖示 */
+        .butt .fa-solid {
+            color: var(--accent-color);
+            font-size: 16px;
+        }
+
+        .kimono-actions button {
+            padding: 8px 18px;
+            border: 1px solid var(--accent-color);
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.2s, color 0.2s;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .bookingnow-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .bookingnow-btn:hover {
+            background-color: #d84370;
+        }
+
+        .favorite-btn {
+            background-color: #fff;
+            color: var(--accent-color);
+        }
+
+        .favorite-btn:hover {
+            background-color: #fff0f5;
+        }
+
+        .pagination-link {
+            text-align: right;
+            padding-top: 20px;
+        }
+
+        .pagination-link a {
+            color: #555;
+            font-size: 0.9em;
+        }
+
+
+        /* ================================================= */
+        /* == FOOTER 頁腳樣式 ============================ */
+        /* ================================================= */
+        footer {
+            background-color: #fcfcfc;
+            border-top: 1px solid #eee;
+            padding: 30px 0;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .footer.container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 50px;
+            align-items: flex-start;
+        }
+
+        .footer .logo {
+            width: 100px;
+            height: 40px;
+            background-color: #ccc;
+        }
+
+        .contact-info h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .contact-info address,
+        .opening-hours {
+            font-style: normal;
+            line-height: 1.8;
+        }
+
+        .social-links {
+            max-width: var(--max-width);
+            margin: 20px auto 0;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        .social-item .fa-brands {
+            color: #888;
+            transition: color 0.2s;
+        }
+
+        .social-item .fa-brands:hover {
+            color: var(--primary-color);
+        }
+
+
+        /* ================================================= */
+        /* == 響應式設計 (RWD) - 螢幕寬度小於 850px ======= */
+        /* ================================================= */
+        @media (max-width: 850px) {
+
+            .plans-content-wrapper {
+                flex-direction: column;
+                margin-top: 20px;
+                gap: 20px;
+            }
+
+            /* 側邊欄調整 */
+            .plans-sub-nav {
+                width: 100%;
+            }
+
+            .plans-sub-nav ul {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .plans-sub-nav a {
+                border-left: none;
+                border-bottom: 2px solid transparent;
+                padding: 0 5px 3px 5px;
+            }
+
+            .plans-sub-nav a.active {
+                border-bottom-color: var(--primary-color);
+                border-left-color: transparent;
+            }
+
+            /* 方案卡片：圖片與文字改為堆疊 */
+            .kimono-card,
+            .kimono-card:nth-child(even) {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            /* RWD 時圖片組的佈局 */
+            .kimono-img-group {
+                flex-basis: 100%;
+                max-width: 100%;
+                padding: 0 0 20px 0;
+                display: flex;
+                flex-direction: row;
+                /* 水平排列 */
+                gap: 10px;
+            }
+
+            /* RWD 時，主圖的尺寸 */
+            .kimono-img-group .main-kimono-img {
+                flex-basis: 70%;
+                height: 200px;
+            }
+
+            /* RWD 時，小圖容器的尺寸 */
+            .kimono-sub-imgs {
+                flex-basis: 30%;
+                gap: 5px;
+                /* 調整小圖間距 */
+            }
+
+            /* RWD 時，單一小圖的尺寸 */
+            .kimono-sub-imgs .kimono-img {
+                height: 97.5px;
+                /* (200px - 5px gap) / 2 = 97.5px */
+                width: 100%;
+            }
+
+            .kimono-text-wrapper {
+                flex-basis: 100%;
+                padding: 0;
+            }
+
+            .kimono-actions {
+                justify-content: center;
+            }
+
+            /* 頁腳調整 */
+            .footer.container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="pic.index/logo.png" alt="Harumi Logo">
+            </div>
+            <nav class="header-nav">
+                <ul class="header-list">
+                    <li class="header-item"><a href="about.html">關於我們</a></li>
+                    <li class="header-item"><a href="booking.html">預約表單</a></li>
+                    <li class="header-item"><a href="basic_plan.html">方案介紹</a></li>
+                    <li class="header-item"><a href="news.html">最新消息</a></li>
+                    <li class="header-item"><a href="faq.html">常見問題</a></li>
+                    <li class="header-item"><a href="location.html">門市資訊</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <div class="banner">
+            <div class="slogan">
+                <p>定格京都之美
+                    專屬你的日式浪漫
+                </p>
+            </div>
+            <div class="banner-img">
+                <img src="pic.kimono1/banner-img2.jpg" alt="京都和服租賃">
+            </div>
+        </div>
+
+        <div class="plans-content-wrapper">
+
+            <nav class="plans-sub-nav">
+                <h2>方案與服務詳情</h2>
+                <ul>
+                    <li><a href="basic.plan.html">方案介紹</a></li>
+                    <li><a href="popular_kimono_1.html" class="active">熱門和服款式</a></li>
+                    <li><a href="extras.html">攝影、配件加購</a></li>
+                </ul>
+            </nav>
+
+            <div class="kimono-list">
+
+                <div class="kimono-card">
+                    <div class="kimono-img-group">
+                        <div class="kimono-img main-kimono-img">
+                            <img src="pic.kimono1/kimono-img1.png" alt="夏日花火浪漫主圖">
+                        </div>
+                        <div class="kimono-sub-imgs">
+                            <div class="kimono-img">
+                                <img src="pic.kimono1/kimono-img1.01.png" alt="夏日花火浪漫小圖1">
+                            </div>
+                            <div class="kimono-img">
+                                <img src="pic.kimono1/kimono-img1.02.png" alt="夏日花火浪漫小圖2">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kimono-text-wrapper">
+                        <div class="kimono-title">🌻 夏日花火浪漫</div>
+
+                        <div class="kimono-color-options">
+                            <div class="color-dot" style="background-color: #FFC0CB;"></div>
+                            <div class="color-dot" style="background-color: #7FFFD4;"></div>
+                            <div class="color-dot" style="background-color: #FFA07A;"></div>
+                        </div>
+
+                        <div class="kimono-txt">
+                            這是一款專為夏日祭典打造的清涼元氣浴衣。採用輕薄透氣材質，視覺上運用日系向日葵與水波紋設計，帶來清爽感。穿上它，您將感受到視覺與體感的雙重降溫效果。鮮明的色彩讓您在人群中脫穎而出，享受最無拘束的夏日京都。
+                        </div>
+                        <div class="kimono-actions">
+                            <button class="bookingnow-btn">
+                                <i class="fa-solid fa-calendar-check"></i> 立即預約
+                            </button>
+                            <button class="favorite-btn">
+                                <i class="fa-solid fa-heart"></i> 加入收藏
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kimono-card">
+                    <div class="kimono-img-group">
+                        <div class="kimono-img main-kimono-img">
+                            <img src="pic.kimono1/kimono-img2.png" alt="京都雅緻．職人錦鯉主圖">
+                        </div>
+                        <div class="kimono-sub-imgs">
+                            <div class="kimono-img">
+                                <img src="pic.kimono1/kimono-img2.01.png" alt="京都雅緻．職人錦鯉小圖1">
+                            </div>
+                            <div class="kimono-img">
+                                <img src="pic.kimono1/kimono-img2.02.png" alt="京都雅緻．職人錦鯉小圖2">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kimono-text-wrapper">
+                        <div class="kimono-title">🎏 京都雅緻．職人錦鯉</div>
+
+                        <div class="kimono-color-options">
+                            <div class="color-dot" style="background-color: #F8F8FF;"></div>
+                            <div class="color-dot" style="background-color: #E0FFFF;"></div>
+                        </div>
+
+                        <div class="kimono-txt">這是一款靜謐雅緻的經典款式，完美融入京都古都的幽靜風景。
+                            採用柔和的米白底色，搭配細膩的金色錦鯉圖騰，象徵吉祥與富足，體現出質感內斂的日式傳統品味。</div>
+                        <div class="kimono-actions">
+                            <button class="bookingnow-btn">
+                                <i class="fa-solid fa-calendar-check"></i> 立即預約
+                            </button>
+                            <button class="favorite-btn">
+                                <i class="fa-solid fa-heart"></i> 加入收藏
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kimono-card">
+                    <div class="kimono-img-group">
+                        <div class="kimono-img main-kimono-img">
+                            <img src="pic.kimono1/kimono-img3.png" alt="緋紅之舞．復古和風主圖">
+                        </div>
+                        <div class="kimono-sub-imgs">
+                            <div class="kimono-img">
+                                <img src="pic.kimono1/kimono-img3.01.png" alt="緋紅之舞．復古和風小圖1">
+                            </div>
+                            <div class="kimono-img">
+                                <img src="pic.kimono1/kimono-img3.02.png" alt="緋紅之舞．復古和風小圖2">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kimono-text-wrapper">
+                        <div class="kimono-title">🏮 緋紅之舞．復古和風</div>
+
+                        <div class="kimono-color-options">
+                            <div class="color-dot" style="background-color: #DC143C;"></div>
+                            <div class="color-dot" style="background-color: #F08080;"></div>
+                        </div>
+
+                        <div class="kimono-txt">採用經典紅白配色，線條簡潔卻充滿戲劇張力。大朵的緋紅花紋與精緻的工藝細節，讓穿著者具備強烈的視覺焦點。它是情侶寫真或個人藝術照的首選。
+                        </div>
+                        <div class="kimono-actions">
+                            <button class="bookingnow-btn">
+                                <i class="fa-solid fa-calendar-check"></i> 立即預約
+                            </button>
+                            <button class="favorite-btn">
+                                <i class="fa-solid fa-heart"></i> 加入收藏
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kimono-card">
+                    <div class="kimono-img-group">
+                        <div class="kimono-img main-kimono-img">
+                            <img src="pic.kimono1/kimono-img4.png" alt="櫻語浪漫．恬靜之美主圖">
+                        </div>
+                        <div class="kimono-sub-imgs">
+                            <div class="kimono-img">
+                                <img src="pic.kimono1/kimono-img4.01.png" alt="櫻語浪漫．恬靜之美小圖1">
+                            </div>
+                            <div class="kimono-img">
+                                <img src="pic.kimono1/kimono-img4.02.png" alt="櫻語浪漫．恬靜之美小圖2">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kimono-text-wrapper">
+                        <div class="kimono-title">🌸 櫻語浪漫．恬靜之美</div>
+
+                        <div class="kimono-color-options">
+                            <div class="color-dot" style="background-color: #a3c4f3;"></div>
+                            <div class="color-dot" style="background-color: #f7b2c0;"></div>
+                            <div class="color-dot" style="background-color: #fce78e;"></div>
+                        </div>
+
+                        <div class="kimono-txt">
+                            這是一款充滿櫻花詩意的恬靜浴衣，捕捉日式浪漫的優雅瞬間。以經典的和風櫻花為主要圖案，搭配素雅底色，營造出溫柔而內斂的氛圍。輕柔的布料與簡約的設計，讓您在漫步京都小巷時，能感受微風拂過的清爽與自在。
+                        </div>
+                        <div class="kimono-actions">
+                            <button class="bookingnow-btn">
+                                <i class="fa-solid fa-calendar-check"></i> 立即預約
+                            </button>
+                            <button class="favorite-btn">
+                                <i class="fa-solid fa-heart"></i> 加入收藏
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pagination-link">
+                    <a href="popular_kimono.2.html">next page ></a>
+                </div>
+            </div>
+
+
+        </div>
+    </main>
+
+
+    <footer>
+        <div class="footer container">
+            <div class="logo"></div>
+            <div class="contact-info">
+                <h4>聯絡資訊</h4>
+                <address>
+                    地址：日本京都市東山區祇園町南側 570-8<br>
+                    電話 (台灣聯絡): 0912-345-678<br>
+                    預約信箱: blossoming.florist@gmail.com
+                </address>
+                <div class="opening-hours">
+                    服務時間 (京都當地時間) : 每日 10:00 – 18:00
+                </div>
+            </div>
+        </div>
+        <div class="social-links">
+            <div class="social-item">
+                <i class="fa-brands fa-line fa-xl"></i>
+            </div>
+            <div class="social-item">
+                <i class="fa-brands fa-facebook fa-xl"></i>
+            </div>
+            <div class="social-item">
+                <i class="fa-brands fa-instagram fa-xl"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.kimono-card').forEach(card => {
+            const mainImgElement = card.querySelector('.main-kimono-img img'); // 主圖的 img 元素
+            const subImgElements = card.querySelectorAll('.kimono-sub-imgs .kimono-img img'); // 所有小圖的 img 元素
+
+            subImgElements.forEach(subImg => {
+                subImg.addEventListener('click', function () {
+                    // 交換圖片的 src 屬性
+                    const currentMainSrc = mainImgElement.src;
+                    mainImgElement.src = this.src;
+                    this.src = currentMainSrc;
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

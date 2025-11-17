@@ -1,0 +1,329 @@
+/* --- Global Reset & Body Styles --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: '微軟正黑體', 'Microsoft JhengHei', Arial, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* --- Layout of the Main Content Area --- */
+.main-content {
+    /* Center the content for a cleaner look */
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header Image (For context, assuming it's a large banner) */
+.header-image {
+    /* Placeholder for the top image */
+    height: 350px; 
+    background: url('path/to/your/header_image.jpg') no-repeat center center/cover;
+    margin-bottom: 60px;
+}
+
+/* --- Book Now Section (Reservation Form Area) --- */
+.book-now-section {
+    padding: 0 50px 80px 50px; /* Internal padding to match the image's layout */
+    text-align: center;
+}
+
+.book-now-title {
+    font-size: 2.5em;
+    font-weight: 300;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+/* Reservation/FAQ Menu */
+.book-now-menu {
+    text-align: left;
+    margin-bottom: 40px;
+    font-size: 1.1em;
+}
+
+.book-now-menu .menu-item {
+    color: #666;
+    text-decoration: none;
+    padding: 5px 0;
+    transition: color 0.2s;
+}
+
+.book-now-menu .menu-item.active {
+    color: #000;
+    font-weight: bold;
+    border-bottom: 2px solid #D19C9F; /* Pink accent under the active item */
+}
+
+.book-now-menu .separator {
+    margin: 0 10px;
+    color: #ccc;
+}
+
+/* --- Reservation Form Container --- */
+.reservation-form-container {
+    padding: 30px;
+    border: 1px solid #ccc; /* Subtle border for the entire form block */
+    background-color: #fff;
+    text-align: left;
+}
+
+.form-title {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Steps Indicator */
+.steps-indicator {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 40px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+}
+
+.step {
+    text-align: center;
+    font-size: 0.9em;
+    color: #999;
+}
+
+.step-icon {
+    font-size: 1.5em;
+    margin-bottom: 5px;
+    color: #ccc;
+}
+
+.step.active .step-icon {
+    color: #D19C9F; /* Active step icon color (a soft pink/red) */
+}
+
+.step.active .step-text {
+    color: #333; /* Active step text color */
+}
+
+/* --- Form Elements Styling --- */
+.reservation-form {
+    padding: 0 40px; /* Inner padding for the form fields */
+}
+
+.form-section {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+}
+
+.half-width {
+    flex: 1; /* Takes up half the space */
+}
+
+.full-width {
+    width: 100%;
+}
+
+label {
+    margin-bottom: 5px;
+    font-size: 0.9em;
+    color: #555;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 0; /* Match the look in the image */
+    background-color: #f8f8f8; /* Light background for input/select */
+    font-size: 1em;
+    appearance: none; /* Remove default arrow on selects for consistency */
+}
+
+/* Special styling for the 'choose' date input and select */
+input[type="date"], 
+select:not(#people, #plan, #notes) {
+    /* Style for the '預定日期*' input and '人數' select */
+    color: #999;
+    background-color: #fff;
+    border: 1px solid #E9E1E1;
+}
+
+.full-width-link {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+/* '查詢預約' and '方案預約' button styling */
+.form-section a {
+    display: inline-block;
+    padding: 10px 30px;
+    text-decoration: none;
+    color: #333;
+    border: 1px solid #ccc;
+    transition: background-color 0.2s;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form-section a:hover {
+    background-color: #f0f0f0;
+}
+
+.plan-button {
+    background-color: #F6F4F0;
+}
+
+
+/* Important Notes Box */
+.important-notes-box {
+    border: 2px solid #F8D0D0; /* Light pink/red border */
+    background-color: #FFF5F5; /* Very light pink background */
+    padding: 15px;
+    margin: 40px 0;
+    font-size: 0.85em;
+    color: #A0522D; /* Brownish color for the text */
+    line-height: 1.5;
+}
+
+.important-notes-box p {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.important-notes-box ul {
+    list-style: none; /* Remove bullet points */
+    padding-left: 0;
+}
+
+.important-notes-box li {
+    margin-bottom: 5px;
+}
+
+
+/* Submit Button */
+.submit-area {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.submit-button {
+    background-color: #D19C9F; /* Pink submit button */
+    color: white;
+    padding: 12px 60px;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: background-color 0.2s;
+}
+
+.submit-button:hover {
+    background-color: #c08b8e;
+}
+
+
+/* --- Footer Styles (Mostly from your input) --- */
+footer {
+    background: #E9E1E1;
+    padding: 40px 20px;
+    /* margin-top: 60px; */
+    text-align: center; /* Center content in the footer */
+}
+
+footer > img {
+    /* Style for the Harumi logo at the bottom */
+    max-width: 150px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 20px auto; /* Adjusted margin */
+    display: flex;
+    justify-content: center; /* Center the contact info block */
+    flex-wrap: wrap;
+    gap: 40px;
+    text-align: left;
+}
+
+.footer-container h4 {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #555;
+}
+
+address {
+    font-style: normal;
+    line-height: 1.8;
+    font-size: 0.95em;
+    color: #666;
+}
+
+.footer-container > div > div:last-child {
+    /* Service time block */
+    margin-top: 10px;
+    font-size: 0.95em;
+    color: #666;
+}
+
+/* Fixed Icons */
+.icon {
+    position: fixed;
+    right: 30px;
+    bottom: 20px;
+    display: flex;
+    gap: 15px;
+    z-index: 999;
+}
+
+.icon img {
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.icon img:hover {
+    transform: scale(1.1);
+}
+
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 768px) {
+    .book-now-section {
+        padding: 0 10px 40px 10px;
+    }
+
+    .reservation-form {
+        padding: 0 10px;
+    }
+    
+    .form-section {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .footer-container {
+        justify-content: center;
+        text-align: center;
+    }
+}

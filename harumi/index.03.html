@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harumi 和服體驗</title>
+
+    <style>
+        /* ----------------------------
+           全域設定
+        ----------------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            /* 避免出現捲軸，維持滿版設計 */
+            font-family: "Noto Sans TC", "微軟正黑體", Arial, sans-serif;
+        }
+
+        body {
+            background-image: url("image.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* ----------------------------
+           整頁縮放容器（關鍵）
+        ----------------------------- */
+        .page-wrapper {
+            width: 1920px;
+            height: 1080px;
+            transform-origin: top left;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        /* ----------------------------
+           Header
+        ----------------------------- */
+        .header-container {
+            width: 100%;
+            height: 78px;
+            padding: 10px 40px;
+            background-color: #E9E1E1;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        header{
+            width: 100%;
+        }
+        .header-nav {
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 58px;
+            width: auto;
+        }
+
+        .header-list {
+            list-style: none;
+            display: flex;
+            gap: 50px;
+            margin-left: 200px;
+        }
+
+        .header-item a {
+            text-decoration: none;
+            font-family: "Noto Serif TC", serif;
+            font-size: 20px;
+            color: #545052;
+        }
+
+        /* ----------------------------
+           Banner 區
+        ----------------------------- */
+        .banner {
+            margin-top: 100px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 40px 100px;
+            align-items: center;
+        }
+
+        .banner .slogan p {
+            font-size: 28px;
+            font-family: "Noto Serif TC", serif;
+            color: #4B4B4B;
+            width: 600px;
+            line-height: 1.5;
+        }
+
+        .banner-img img {
+            width: 700px;
+            height: auto;
+        }
+
+        /* ----------------------------
+           Intro
+        ----------------------------- */
+        .intro {
+            width: 100%;
+            padding: 40px 120px;
+        }
+
+        .intro p {
+            width: 800px;
+            font-size: 22px;
+            font-family: "Noto Serif TC", serif;
+            color: #3D3D3D;
+            line-height: 1.8;
+        }
+
+        /* ----------------------------
+           顧客回饋
+        ----------------------------- */
+        .reviews {
+            padding: 40px 120px;
+        }
+
+        .reviews h2 {
+            font-size: 32px;
+            font-family: "Noto Serif TC", serif;
+            margin-bottom: 20px;
+        }
+
+        .reviews-info-list {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            width: 300px;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .info-item p {
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .info-img img {
+            width: 100%;
+        }
+
+        .review-img-list {
+            display: flex;
+            gap: 20px;
+        }
+
+        .review-img img {
+            width: 230px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        /* ----------------------------
+           商品區
+        ----------------------------- */
+        .featured-product {
+            padding: 40px 120px;
+        }
+
+        .featured-product h2 {
+            font-size: 32px;
+            font-family: "Noto Serif TC", serif;
+        }
+
+        .product-list {
+            display: flex;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .product-item {
+            width: 300px;
+        }
+
+        .product-label {
+            font-size: 22px;
+            font-family: "Noto Serif TC", serif;
+            margin-bottom: 10px;
+        }
+
+        .product-img img {
+            width: 100%;
+        }
+
+        .product-txt {
+            font-size: 16px;
+            line-height: 1.5;
+            margin-top: 10px;
+        }
+
+        .view-all-btn {
+            margin-top: 20px;
+            padding: 10px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 20px;
+            background-color: #6E6A6B;
+            color: white;
+        }
+
+        /* ----------------------------
+           Services
+        ----------------------------- */
+        .service {
+            padding: 40px 120px;
+        }
+
+        .service-item {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .service-img img {
+            width: 500px;
+            border-radius: 15px;
+        }
+
+        .item-title {
+            font-size: 26px;
+            font-family: "Noto Serif TC", serif;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        /* ----------------------------
+        Footer
+        ----------------------------- */
+        footer {
+            margin-top: 20px;
+            padding: 40px 120px;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        footer .contact-info h4 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        footer address {
+            font-style: normal;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- Header -->
+        <header class="header-container">
+            <nav class="header-nav">
+                <div class="logo">
+                    <img src="pic.index/logo.png" alt="">
+                </div>
+                <ul class="header-list">
+                    <li class="header-item"><a href="about.html">關於我們</a></li>
+                    <li class="header-item"><a href="basic_plan.html">方案介紹</a></li>
+                    <li class="header-item"><a href="news.html">最新消息</a></li>
+                    <li class="header-item"><a href="faq.html">常見問題</a></li>
+                    <li class="header-item"><a href="location.html">門市資訊</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Banner -->
+        <main>
+            <div class="banner">
+                <div class="slogan">
+                    <p>細品歲月溫柔，感受傳統餘韻<br>讓每一次的轉身都成為風景</p>
+                </div>
+                <div class="banner-img">
+                    <img src="pic.index/banner.png" alt="">
+                </div>
+            </div>
+
+            <!-- Intro -->
+            <div class="intro">
+                <p>
+                    每一次邂逅都是獨一無二的浪漫。
+                    從古典優雅的振袖到輕盈日常的浴衣，
+                    每一件都訴說著不同的京都故事。
+                    讓這份精選的雅緻…成為古都裡最動人的註腳。
+                </p>
+            </div>
+
+            <!-- Reviews -->
+            <section class="reviews">
+                <h2>顧客體驗回饋一覽</h2>
+
+                <div class="reviews-info-list">
+                    <div class="info-item">
+                        <p>以前總覺得穿和服會緊繃不舒服，但 Harumi 完全顛覆了我的想像！</p>
+                        <div class="info-img">
+                            <img src="pic.index/info-img1.png">
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <p>款式豐富又有美感，店員還會依膚色幫你搭配！</p>
+                        <div class="info-img">
+                            <img src="pic.index/info-img2.png">
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <p>帶長輩出遊最怕麻煩，這裡流程超順，一站式服務超貼心！</p>
+                        <div class="info-img">
+                            <img src="pic.index/info-img3.png">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-img-list">
+                    <div class="review-img"><img src="pic.index/review-img1.jpg"></div>
+                    <div class="review-img"><img src="pic.index/review-img2.jpg"></div>
+                    <div class="review-img"><img src="pic.index/review-img3.png"></div>
+                    <div class="review-img"><img src="pic.index/review-img4.png"></div>
+                    <div class="review-img"><img src="pic.index/review-img5.png"></div>
+                </div>
+            </section>
+
+            <!-- Products -->
+            <section class="featured-product">
+                <h2>尋覓您的「著物」</h2>
+
+                <div class="product-list">
+                    <div class="product-item">
+                        <div class="product-label">夏日浴衣</div>
+                        <div class="product-img"><img src="pic.index/product-img1.png"></div>
+                        <div class="product-txt">鮮豔圖騰與簡約色彩交織，是祭典中的亮點。</div>
+                    </div>
+
+                    <div class="product-item">
+                        <div class="product-label">經典和服</div>
+                        <div class="product-img"><img src="pic.index/product-img2.png"></div>
+                        <div class="product-txt">四季皆宜，展現日式優雅。</div>
+                    </div>
+
+                    <div class="product-item">
+                        <div class="product-label">華麗振袖</div>
+                        <div class="product-img"><img src="pic.index/product-img3.png"></div>
+                        <div class="product-txt">繁複圖案華麗大方，適合特別日子。</div>
+                    </div>
+                </div>
+
+                <button class="view-all-btn">view</button>
+            </section>
+
+            <!-- Services -->
+            <section class="service">
+                <div class="service-item">
+                    <div class="text-content">
+                        <h3 class="item-title">細節升級 - 精緻配飾租賃</h3>
+                        <p class="description">精緻髮飾與配件，讓您的和服造型更完整。</p>
+                    </div>
+                    <div class="service-img"><img src="pic.index/service-img1.jpg"></div>
+                </div>
+
+                <div class="service-item">
+                    <div class="text-content">
+                        <h3 class="item-title">定格永恆 - 專業攝影方案加購</h3>
+                        <p class="description">捕捉最自然動人的瞬間，留下值得珍藏的回憶。</p>
+                    </div>
+                    <div class="service-img"><img src="pic.index/service-img2.jpg"></div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="contact-info">
+                <h4>聯絡資訊</h4>
+                <address>
+                    地址：日本京都市東山區祇園町南側 570-8<br>
+                    電話 (台灣聯絡): 0912-345-678<br>
+                    預約信箱: blooming.florist@gmail.com
+                </address>
+                <div class="opening-hours">
+                    服務時間：週一至週六 10:00 – 18:00（京都時間）
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- ----------------------------
+         自動縮放 JS（關鍵）
+    ----------------------------- -->
+    <script>
+        function scalePage() {
+            const designW = 1920;
+            const designH = 1080;
+
+            const scaleX = window.innerWidth / designW;
+            const scaleY = window.innerHeight / designH;
+
+            const scale = Math.min(scaleX, scaleY);
+
+            document.querySelector('.page-wrapper')
+                .style.transform = `scale(${scale})`;
+        }
+
+        window.addEventListener("resize", scalePage);
+        window.addEventListener("load", scalePage);
+    </script>
+
+</body>
+
+</html>
